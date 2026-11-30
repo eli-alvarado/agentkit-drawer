@@ -1,6 +1,9 @@
 # SEO changelog
 
-## 2026-11-30: where-to-buy title for CTR (this PR)
+## 2026-11-30: trim /cursor-rules-nextjs-supabase/ title and meta (#81)
+- /cursor-rules-nextjs-supabase/: title 64→57 and description 164→153. Same wording, primary query first, no new claims (og/twitter/JSON-LD copies updated where identical). Sitemap lastmod only.
+
+## 2026-11-30: where-to-buy title for CTR (#80)
 - /where-to-buy-cursor-rules/: Search Console, last 7 days, had 37 impressions at avg position 7.1 with 0 clicks (prev week 5 impr, pos 9.4). That is a page-1 ranking with 0% CTR. Changed `<title>`, og:title and twitter:title from "Where to buy Cursor rules - AgentKit Drawer" (43) to "Where to Buy Cursor Rules: Paid Packs vs Free Lists (2026)" (58), which leads with the query and says what the page compares (its H2s are "Free places to get Cursor rules" and "Paid packs compared"). H1, meta description (156 chars, prices unchanged), JSON-LD, body, feed and llms.txt unchanged. Sitemap lastmod bumped with scripts/sitemap-lastmod.py.
 
 ## 2026-11-23: Starter download → $9 One-File upsell, tagged (#79, non-SEO conversion change)

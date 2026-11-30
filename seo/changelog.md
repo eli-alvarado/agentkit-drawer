@@ -1,6 +1,17 @@
 # SEO changelog
 
-## 2026-11-23: Cursor-vs-AGENTS.md section, Codex title, where-to-buy inlinks (this PR)
+## 2026-11-30: where-to-buy title for CTR (this PR)
+- /where-to-buy-cursor-rules/: Search Console, last 7 days, had 37 impressions at avg position 7.1 with 0 clicks (prev week 5 impr, pos 9.4). That is a page-1 ranking with 0% CTR. Changed `<title>`, og:title and twitter:title from "Where to buy Cursor rules - AgentKit Drawer" (43) to "Where to Buy Cursor Rules: Paid Packs vs Free Lists (2026)" (58), which leads with the query and says what the page compares (its H2s are "Free places to get Cursor rules" and "Paid packs compared"). H1, meta description (156 chars, prices unchanged), JSON-LD, body, feed and llms.txt unchanged. Sitemap lastmod bumped with scripts/sitemap-lastmod.py.
+
+## 2026-11-23: Starter download → $9 One-File upsell, tagged (#79, non-SEO conversion change)
+- Not an SEO change; logged for completeness. docs/links.js `akdNextStep` now shows one tagged DRW-00 "Buy One-File Agent Rules · $9" button in the existing post-Starter success box (`.news-up`), after the free Starter download click or email success. The Stripe link uses client_reference_id `drw-00_starter-dl` and utm_content `starter-dl`, and the buy click beacons `drw-00`/`starter-dl`. Guide/directory pages that had a kit box keep their kit link as a plain-text second line (in-page hash).
+- Titles, meta, canonicals, H1s, JSON-LD, URLs and existing Stripe links unchanged. No page HTML edited, so no sitemap bump. Check: `node scripts/check-starter-upsell.mjs`.
+
+## 2026-11-23: /directory/ SEO title, meta and MCP starter intro (#78)
+- /directory/ title (and og/twitter): "Free directory of agent kits and MCP setups | AgentKit Drawer" → "Free MCP server and Cursor rules directory | AgentKit Drawer". Meta (and og/twitter/CollectionPage description): now leads with "20 hand-picked MCP servers (Supabase, Stripe, Playwright, Context7, FastMCP)…, each URL verified." CollectionPage `name` matches the title.
+- Intro: new line after the first sentence linking Supabase MCP, Stripe MCP, Playwright MCP and Context7 entry pages. H1, canonical and ItemList unchanged. Generator (scripts/build-directory.py) updated so rebuilds keep it. Sitemap lastmod /directory/ 2026-11-23. docs/feed.xml still has the old directory title/summary.
+
+## 2026-11-23: Cursor-vs-AGENTS.md section, Codex title, where-to-buy inlinks (#76)
 - /agents-md-vs-claude-md-vs-cursor-rules/: H2 "Cursor rules vs AGENTS.md" (sourced from cursor.com/docs/rules) plus a contextual link to /codex-agents-md-template/. FAQ "Does Cursor use AGENTS.md?" lives only on the Codex page (#77).
 - /codex-agents-md-template/: title/meta lead with "OpenAI Codex AGENTS.md"; keep #77 H2, snippet, FAQ, and FAQPage JSON-LD; H1 left as-is.
 - Contextual inlinks to /where-to-buy-cursor-rules/ from /cursor-rules-for-python/, /windsurf-rules/, and /directory/awesome-cursorrules/ (builder keeps the directory sentence).

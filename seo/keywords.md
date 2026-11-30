@@ -23,6 +23,13 @@ Score = buying intent / winnability / fit (1-3).
 | fastapi async def blocking | /fastapi-async-blocking-ai-agents/ | new page |
 | claude code stop hook tests | /claude-code-stop-hook-tests/ | new page |
 
+## 2026-11-30
+Google Search Console, last 7 days vs previous 7 (page-level, pulled 2026-11-30).
+
+| Keyword | Page | Status |
+|---|---|---|
+| where to buy cursor rules | /where-to-buy-cursor-rules/ | GSC page: 37 impr, avg pos 7.1, 0 clicks (prev 5 impr, pos 9.4). Page 1 with 0% CTR, so the title changed 2026-11-30 to "Where to Buy Cursor Rules: Paid Packs vs Free Lists (2026)" (58 chars). Meta unchanged. Re-check CTR 2026-12-07 |
+
 ## 2026-11-23
 Google Search Console, last 7 days vs previous 7 (pulled 2026-11-23).
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Headless checks for the post-Starter One-File upsell. Never fetches buy.stripe.com.
+// Headless checks: no Starter One-File upsell, kit-page next step, wtb-cta beacon.
+// Never fetches buy.stripe.com.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -22,8 +23,7 @@ async function loadChromium() {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DOCS = path.join(ROOT, "docs");
-const BUY =
-  "https://buy.stripe.com/fZu7sKdJ20oP7md93o7kc06?client_reference_id=drw-00_starter-dl&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=starter&utm_content=starter-dl";
+const WTB = "/packs/?src=wtb-cta";
 const MIME = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -166,33 +166,15 @@ async function main() {
     };
   });
 
-  // Download-click success path on the homepage hero form.
+  // Download-click success path on the homepage hero form: no One-File upsell.
   await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
   await page.waitForSelector("form.news-f .news-dl a.btn");
   const hero = page.locator("form.news-f").first();
   await clickStarterDownload(hero);
-  await hero.locator(".news-up").waitFor();
-  const heroBox = await hero.locator(".news-up").evaluate((el) => {
-    const a = el.querySelector("a");
-    return {
-      html: el.outerHTML,
-      href: a && a.getAttribute("href"),
-      target: a && a.getAttribute("target"),
-      rel: a && a.getAttribute("rel"),
-      btn: a && a.classList.contains("btn"),
-      text: el.textContent,
-      stripeCount: el.querySelectorAll('a[href*="buy.stripe.com/"]').length,
-    };
-  });
-  if (heroBox.href !== BUY) fail(`home hero: href ${heroBox.href}`);
-  if (heroBox.target !== "_blank" || heroBox.rel !== "noopener noreferrer") fail("home hero: target/rel");
-  if (!heroBox.btn) fail("home hero: not .btn");
-  if (heroBox.stripeCount !== 1) fail("home hero: not one Stripe link");
-  if (/Next step for this page/.test(heroBox.text)) fail("home hero: unexpected page-kit link");
-  for (const bit of ["$9", "14-day refund", "Next.js + Supabase", "FastAPI", "Node", "Godot", "/plan", "/review", "/fix", "/test", "/ship", "self-review", "per-tool"]) {
-    if (!heroBox.text.includes(bit)) fail(`home hero: copy missing ${bit}`);
-  }
-  console.log("home download path ok");
+  await hero.locator(".news-dl .mono").filter({ hasText: "Downloading" }).waitFor();
+  if (await hero.locator(".news-up").count()) fail("home hero: unexpected .news-up upsell");
+  if (await hero.locator('a[href*="buy.stripe.com/"]').count()) fail("home hero: unexpected Stripe upsell");
+  console.log("home download path ok (no upsell)");
 
   // Email success path on a fresh page (no download click).
   await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
@@ -202,14 +184,11 @@ async function main() {
       "Sent! Check your inbox for AGENTS.md (and spam, just in case).";
   });
   const freeForm = page.locator("#free form.news-f");
-  await freeForm.locator(".news-up").waitFor();
-  const freeHref = await freeForm.locator(".news-up a").getAttribute("href");
-  if (freeHref !== BUY) fail(`home #free email success: href ${freeHref}`);
-  const freeCount = await freeForm.locator(".news-up").count();
-  if (freeCount !== 1) fail(`home #free: ${freeCount} upsells`);
-  console.log("home email success path ok");
+  await page.waitForTimeout(200);
+  if (await freeForm.locator(".news-up").count()) fail("home #free: unexpected .news-up upsell");
+  console.log("home email success path ok (no upsell)");
 
-  // Guide with a kit ctabox: DRW-00 button plus the previous in-page kit link.
+  // Guide with a kit ctabox: only the in-page kit next step (no Stripe upsell).
   await page.goto(origin + "/cursor-rules-nextjs-supabase/", { waitUntil: "domcontentloaded" });
   await page.waitForSelector("form.news-f .news-dl a.btn");
   await clickStarterDownload(page.locator("form.news-f"));
@@ -224,44 +203,76 @@ async function main() {
       stripeCount: el.querySelectorAll('a[href*="buy.stripe.com/"]').length,
     };
   });
-  if (guide.hrefs[0] !== BUY) fail(`guide: first href ${guide.hrefs[0]}`);
-  if (!guide.btn[0]) fail("guide: first link is not .btn");
-  if (guide.stripeCount !== 1) fail(`guide: ${guide.stripeCount} Stripe links`);
-  if (guide.hrefs[1] !== "#drw-06-kit") fail(`guide: kit href ${guide.hrefs[1]}`);
-  if (guide.btn[1]) fail("guide: kit link should be plain text, not .btn");
-  if (guide.texts[1] !== "See what's in it") fail(`guide: kit link text ${guide.texts[1]}`);
+  if (guide.stripeCount !== 0) fail(`guide: ${guide.stripeCount} Stripe links in next step`);
+  if (guide.hrefs.length !== 1) fail(`guide: expected one link, got ${guide.hrefs}`);
+  if (guide.hrefs[0] !== "#drw-06-kit") fail(`guide: kit href ${guide.hrefs[0]}`);
+  if (guide.btn[0]) fail("guide: kit link should be plain text, not .btn");
+  if (guide.texts[0] !== "See what's in it") fail(`guide: kit link text ${guide.texts[0]}`);
   if (!/Next step for this page: Supabase \+ Next\.js Kit \(\$19\)/.test(guide.text)) {
-    fail(`guide: missing previous kit line: ${guide.text}`);
+    fail(`guide: missing kit line: ${guide.text}`);
   }
-  console.log("guide kit page has One-File + secondary kit link ok");
+  console.log("guide kit page next step ok");
 
-  // Buy-click beacon uses client_reference_id (p=drw-00, pg=starter-dl).
+  // Existing kit buy button still beacons from client_reference_id.
   beacons.length = 0;
-  await page.locator("form.news-f .news-up a.btn").click({ modifiers: ["Alt"] });
+  await page.locator("#drw-06-kit a.btn:not(.ghost)").click({ modifiers: ["Alt"] });
   await page.waitForTimeout(200);
-  const hit = beacons.find((b) => {
+  const buyHit = beacons.find((b) => {
     try {
       const d = JSON.parse(b.body);
-      return d.p === "drw-00" && d.pg === "starter-dl" && d.cr === "drw-00_starter-dl";
+      return d.p === "drw-06" && d.pg === "cursor-rules-nextjs-supabase";
     } catch (e) {
       return false;
     }
   });
-  if (!hit) fail(`beacon missing or wrong: ${JSON.stringify(beacons)}`);
+  if (!buyHit) fail(`buy-click beacon missing or wrong: ${JSON.stringify(beacons)}`);
   else console.log("buy-click beacon ok");
+
+  // Where-to-buy above-the-fold packs CTA beacons wtb-cta_packs.
+  await page.goto(origin + "/where-to-buy-cursor-rules/", { waitUntil: "domcontentloaded" });
+  const cta = page.locator('main a[href*="/packs/?src=wtb-cta"]');
+  if ((await cta.count()) !== 1) fail(`wtb cta count ${await cta.count()}`);
+  const ctaBox = await cta.evaluate((a) => ({
+    href: a.getAttribute("href"),
+    text: (a.textContent || "").trim(),
+    btn: a.classList.contains("btn"),
+  }));
+  if (ctaBox.href !== WTB) fail(`wtb cta href ${ctaBox.href}`);
+  if (!ctaBox.btn) fail("wtb cta: not .btn");
+  if (!/Browse the AgentKit packs/.test(ctaBox.text)) fail(`wtb cta text ${ctaBox.text}`);
+  await page.setViewportSize({ width: 1366, height: 800 });
+  const foldTop = await cta.evaluate((a) => a.getBoundingClientRect().top);
+  if (foldTop > 700) fail(`wtb cta not above the fold at 1366: top=${foldTop}`);
+  beacons.length = 0;
+  await cta.evaluate((a) => a.addEventListener("click", (e) => e.preventDefault(), true));
+  await cta.click();
+  await page.waitForTimeout(200);
+  const ctaHit = beacons.find((b) => {
+    try {
+      const d = JSON.parse(b.body);
+      return d.p === "wtb-cta" && d.pg === "packs" && d.cr === "wtb-cta_packs";
+    } catch (e) {
+      return false;
+    }
+  });
+  if (!ctaHit) fail(`wtb-cta beacon missing or wrong: ${JSON.stringify(beacons)}`);
+  else console.log("wtb-cta beacon ok");
 
   for (const w of [320, 390, 1366]) {
     await page.setViewportSize({ width: w, height: 800 });
     await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
     await page.waitForSelector("form.news-f .news-dl a.btn");
     await clickStarterDownload(page.locator("form.news-f").first());
-    await page.locator("form.news-f").first().locator(".news-up").waitFor();
+    await page.locator("form.news-f").first().locator(".news-dl .mono").filter({ hasText: "Downloading" }).waitFor();
     await overflow(page, `home@${w}`);
     await page.goto(origin + "/cursor-rules-nextjs-supabase/", { waitUntil: "domcontentloaded" });
     await page.waitForSelector("form.news-f .news-dl a.btn");
     await clickStarterDownload(page.locator("form.news-f"));
     await page.locator("form.news-f .news-up").waitFor();
     await overflow(page, `guide@${w}`);
+    await page.goto(origin + "/where-to-buy-cursor-rules/", { waitUntil: "domcontentloaded" });
+    await page.waitForSelector('main a[href*="/packs/?src=wtb-cta"]');
+    await overflow(page, `wtb@${w}`);
   }
 
   await browser.close();

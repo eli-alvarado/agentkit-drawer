@@ -1,5 +1,9 @@
 # SEO changelog
 
+## 2026-12-07: Connect Supabase MCP to Claude Code section
+- /directory/supabase-mcp/: added H2 "Connect Supabase MCP to Claude Code" (hosted `claude mcp add --scope project --transport http` command, `.mcp.json` with `type: http`, `claude /mcp` OAuth, no PAT, recommend `project_ref` + `read_only=true` and a development project). Facts re-verified 2026-12-07 against Supabase MCP docs and Anthropic's Claude Code MCP docs. Title, meta, canonical and URL unchanged. No FAQ on this page. Sitemap lastmod and TechArticle dateModified bumped to 2026-12-07. Generator (`scripts/build-directory.py`) updated so a rebuild keeps the section.
+
+
 ## 2026-11-30: trim /cursor-rules-nextjs-supabase/ title and meta (#81)
 - /cursor-rules-nextjs-supabase/: title 64→57 and description 164→153. Same wording, primary query first, no new claims (og/twitter/JSON-LD copies updated where identical). Sitemap lastmod only.
 

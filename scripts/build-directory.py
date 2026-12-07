@@ -236,9 +236,10 @@ def snip_html(label: str, code: str) -> str:
 
 
 # Extra copy for directory pages that need setup steps beyond the ~300-word summary.
-# Config strings are taken from Supabase MCP docs (fetched 2026-11-09):
+# Config strings are taken from official docs (re-verified 2026-12-07):
 # https://supabase.com/docs/guides/getting-started/mcp
 # https://github.com/supabase/mcp (same README as supabase-community/supabase-mcp)
+# https://code.claude.com/docs/en/mcp (same document as https://docs.claude.com/en/docs/claude-code/mcp)
 
 
 CURSOR_MCP_JSON = """{
@@ -299,16 +300,32 @@ def detail_extra(entry: dict) -> str:
         "and grant access. Choose the organization that contains the project you want. Then in Cursor go to "
         "Settings → Cursor Settings → Tools &amp; MCP and check that the server is connected. You may need to restart "
         "Cursor after authorizing. A quick check: ask it &quot;What tables are there in the database? Use MCP tools.&quot;</p>\n"
-        "<p><strong>Claude Code.</strong> From the project directory:</p>\n"
-        f"{snip_html('Claude Code', CLAUDE_MCP_ADD)}\n"
-        "<p>Or put this in <code>.mcp.json</code>:</p>\n"
-        f"{snip_html('.mcp.json', CLAUDE_MCP_JSON)}\n"
-        "<p>Authenticate in a regular terminal (not the IDE extension): run <code>claude /mcp</code>, select the "
-        "<code>supabase</code> server, then Authenticate.</p>\n"
+        "<p><strong>Claude Code.</strong> The command, <code>.mcp.json</code> config, and sign-in steps are in "
+        "<a href=\"#connect-supabase-mcp-to-claude-code\">Connect Supabase MCP to Claude Code</a>.</p>\n"
         "<p>Query parameters go on the URL. <code>project_ref</code> scopes the server to one project. "
         "<code>read_only=true</code> runs queries as a read-only Postgres user. <code>features=database,docs</code> "
         "enables only those tool groups. They combine: "
         "<code>https://mcp.supabase.com/mcp?project_ref=abc123&amp;read_only=true</code>.</p>\n"
+        "<h2 id=\"connect-supabase-mcp-to-claude-code\">Connect Supabase MCP to Claude Code</h2>\n"
+        "<p>Supabase's official Claude Code setup uses the hosted MCP server at "
+        "<code>https://mcp.supabase.com/mcp</code>. These steps follow "
+        '<a href="https://supabase.com/docs/guides/getting-started/mcp" target="_blank" rel="noopener noreferrer">Supabase\'s MCP docs</a> '
+        "and "
+        '<a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer">Anthropic\'s Claude Code MCP docs</a>. From your project directory, run:</p>\n'
+        f"{snip_html('Claude Code', CLAUDE_MCP_ADD)}\n"
+        "<p><code>--transport http</code> is the transport Claude Code recommends for remote servers. "
+        "<code>--scope project</code> writes the server to <code>.mcp.json</code> in the repo root so you can share it "
+        "in version control. Claude Code's default is local scope, which stays private in <code>~/.claude.json</code>.</p>\n"
+        "<p>You can also add this <code>.mcp.json</code> yourself. The <code>type</code> field must be <code>http</code>. "
+        "If an entry has a <code>url</code> but no <code>type</code>, Claude Code treats it as a stdio server and skips it:</p>\n"
+        f"{snip_html('.mcp.json', CLAUDE_MCP_JSON)}\n"
+        "<p>Authenticate in a regular terminal, not the IDE extension: run <code>claude /mcp</code>, select the "
+        "<code>supabase</code> server, then Authenticate. That opens a browser for Supabase OAuth. You don't need a "
+        "personal access token for this flow.</p>\n"
+        "<p>Append <code>?project_ref=&lt;project-ref&gt;&amp;read_only=true</code> to the URL so the server is limited "
+        "to one project and SQL runs as a read-only Postgres user. Point the connection at a development project, or a "
+        "Supabase development branch, rather than production. Connect to production only when the task needs production "
+        "evidence, and keep those same flags.</p>\n"
         "<h2>Guardrails: read-only, project scope, production</h2>\n"
         "<p>Connecting an LLM to your Supabase projects carries security risks. Supabase's docs ask you to read their "
         '<a href="https://supabase.com/docs/guides/getting-started/mcp" target="_blank" rel="noopener noreferrer">security best practices</a> '

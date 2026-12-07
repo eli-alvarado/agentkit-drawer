@@ -23,6 +23,15 @@ Score = buying intent / winnability / fit (1-3).
 | fastapi async def blocking | /fastapi-async-blocking-ai-agents/ | new page |
 | claude code stop hook tests | /claude-code-stop-hook-tests/ | new page |
 
+
+## 2026-12-07
+Google Search Console (queries on /directory/supabase-mcp/).
+
+| Keyword | Page | Status |
+|---|---|---|
+| supabase mcp claude code | /directory/supabase-mcp/ | GSC: 3 impr, pos 7.3; page itself 46 impr, pos 38.6. Added H2 "Connect Supabase MCP to Claude Code" 2026-12-07 |
+| connect supabase mcp to claude code | /directory/supabase-mcp/ | GSC: pos 9; same H2 added 2026-12-07 |
+
 ## 2026-11-30
 Google Search Console, last 7 days vs previous 7 (page-level, pulled 2026-11-30).
 

@@ -13,13 +13,17 @@
 <main id="main" class="wrap article"><p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / AGENTS.md for game modding</p>
 <h1>An AGENTS.md for game mods and small game tools</h1>
 <p>AI agents are great at boilerplate mod code and terrible at one thing modders care about most: <strong>which version of the game they're targeting</strong>. They'll call a Minecraft API that was renamed two versions ago, overwrite a vanilla method when an event would do, or write straight into your only save file.</p>
+
+<p class="cta"><a class="btn" href="/packs/?src=modding-cta">Browse the AgentKit packs</a></p>
+<p class="fine">One-file $9, stack packs $19–$29. Instant download, 14-day refund.</p>
+
 <h2>What the template enforces</h2>
 <ul><li><strong>Pin the version:</strong> exact game, engine and loader versions; no guessing APIs.</li>
 <li><strong>Hooks, not edits:</strong> mixins, Harmony patches, events, signals or editor plugins. Never edit vanilla or decompiled files.</li>
 <li><strong>Smallest patch + compatibility:</strong> namespaced IDs, no global overwrites, vanilla-like defaults.</li>
 <li><strong>Protect saves:</strong> tools work on copies or make a backup first, with <code>--dry-run</code> for anything that writes.</li>
 <li><strong>Verify in game:</strong> "done" means it builds, loads without log errors and doesn't break a fresh world.</li></ul>
-<p>It works for Minecraft (Fabric, Forge, NeoForge), Unity games via BepInEx/Harmony, Godot editor plugins and standalone tools like save inspectors or level converters. Drop it in your repo root as <code>AGENTS.md</code>. Codex, Cursor and others read it directly, and Claude Code can import it with <code>@AGENTS.md</code> in CLAUDE.md.</p>
+<p>It works for Minecraft (Fabric, Forge, NeoForge), Unity games via BepInEx/Harmony, <a href="/agents-md-godot/">Godot</a> editor plugins and standalone tools like save inspectors or level converters. Drop it in your repo root as <code>AGENTS.md</code>. Codex, Cursor and others read it directly, and Claude Code can import it with <code>@AGENTS.md</code> in CLAUDE.md.</p>
 <h2>Mod agents: set up an AI agent for game modding</h2>
 <p>If you searched for <strong>mod agents</strong>, you probably want a coding agent that writes or edits mods without breaking the game it plugs into. The setup is simple: put <code>AGENTS.md</code> at the root of your mod repo, and Codex, Cursor and other agents that read <code>AGENTS.md</code> pick it up before they touch your code. Claude Code can import the same file with <code>@AGENTS.md</code> in CLAUDE.md.</p>
 <p>For mod work, the rules that matter most are the ones in the template above:</p>

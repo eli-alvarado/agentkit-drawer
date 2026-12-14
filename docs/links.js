@@ -13,10 +13,10 @@
 (function(){
   try{var u=new URLSearchParams(location.search).get("utm_source");if(u)sessionStorage.setItem("akd_src",u.slice(0,40));if(new URLSearchParams(location.search).get("qa")==="1")sessionStorage.setItem("akd_qa","1");}catch(e){}
   document.addEventListener("click",function(e){
-    var a=e.target&&e.target.closest&&e.target.closest('a[href*="buy.stripe.com/"],a[href*="/packs/?src=wtb-cta"]');if(!a)return;
+    var a=e.target&&e.target.closest&&e.target.closest('a[href*="buy.stripe.com/"],a[href*="/packs/?src=wtb-cta"],a[href*="/packs/?src=godot-cta"],a[href*="/packs/?src=modding-cta"]');if(!a)return;
     var q=new URL(a.href).searchParams,cr=q.get("client_reference_id")||"",i=cr.indexOf("_");
     var p=i>0?cr.slice(0,i):"",pg=i>0?cr.slice(i+1):"";
-    if(!p&&q.get("src")==="wtb-cta"){p="wtb-cta";pg="packs";cr="wtb-cta_packs";}
+    var s=q.get("src");if(!p&&(s==="wtb-cta"||s==="godot-cta"||s==="modding-cta")){p=s;pg="packs";cr=s+"_packs";}
     if(!p)return;
     var src="";try{src=sessionStorage.getItem("akd_src")||"";}catch(e){}
     var qa=false;try{qa=new URLSearchParams(location.search).get("qa")==="1"||q.get("qa")==="1"||sessionStorage.getItem("akd_qa")==="1";}catch(e){}

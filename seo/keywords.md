@@ -70,6 +70,6 @@ Google Search Console (weekly audit 2026-12-14).
 
 | Keyword | Page | Status |
 |---|---|---|
-| mod agents | /agents-md-game-modding/ | GSC: ~pos 25.5; page got its first 2 clicks. Added H2 "Mod agents: set up an AI agent for game modding" 2026-12-14; contextual inlink from /agents-md-godot/ |
+| mod agents | /agents-md-game-modding/ | GSC: ~pos 25.5; page got its first 2 clicks. Added H2 "Mod agents: set up an AI agent for game modding" 2026-12-14 (Godot inlink left to Luca's cross-link PR) |
 | codex cli agents.md | /codex-agents-md-template/ | GSC: pos 25.5. Added H2 "Codex CLI and AGENTS.md" 2026-12-14 |
 

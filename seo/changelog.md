@@ -1,10 +1,12 @@
 # SEO changelog
 
+## 2026-12-14: revert Godot inlink
+- /agents-md-godot/: removed the contextual link to /agents-md-game-modding/ added in #85 and restored dateModified 2026-10-26, so the page is byte-identical to before #85. Scope change: Luca's PR adds the cross-links between the Godot and game-modding pages plus a packs CTA. Sitemap lastmod for /agents-md-godot/ stays 2026-12-14 because the file changed again today.
+
 ## 2026-12-14: Mod agents section, Godot inlink, Codex CLI section
 - /agents-md-game-modding/: added H2 "Mod agents: set up an AI agent for game modding" before "Get the free template" (target query "mod agents", ~pos 25.5). Restates the template's own rules; no new claims. Existing Game Jam kit box untouched.
-- /agents-md-godot/: one contextual sentence linking to /agents-md-game-modding/ before "Free snippet: copy it". Kit box untouched.
 - /codex-agents-md-template/: added H2 "Codex CLI and AGENTS.md" before "How this differs from CLAUDE.md and Cursor rules" (target query "codex cli agents.md", pos 25.5). Facts checked 2026-12-14 against OpenAI's official "Custom instructions with AGENTS.md" docs (linked from github.com/openai/codex docs/agents_md.md): chain built at start (once per run; TUI once per session), global ~/.codex / CODEX_HOME override-then-AGENTS.md, project_doc_fallback_filenames, verify command, restart on stale instructions. CTA box untouched.
-- Titles, meta, canonicals, H1s and URLs unchanged. TechArticle dateModified on all three pages bumped to 2026-12-14; sitemap lastmod regenerated with scripts/sitemap-lastmod.py.
+- Titles, meta, canonicals, H1s and URLs unchanged. TechArticle dateModified on /agents-md-game-modding/ and /codex-agents-md-template/ bumped to 2026-12-14; sitemap lastmod regenerated with scripts/sitemap-lastmod.py.
 
 
 ## 2026-12-07: Connect Supabase MCP to Claude Code section

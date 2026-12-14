@@ -14,6 +14,9 @@
 <main id="main" class="wrap article"><p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / AGENTS.md for Godot 4</p>
 <h1>AGENTS.md for Godot 4</h1>
 <p class="tldr"><strong>Short answer:</strong> Put an <code>AGENTS.md</code> file next to <code>project.godot</code> and Codex, Cursor, Windsurf and Claude Code (via <code>@AGENTS.md</code> in CLAUDE.md) read it before editing your game. For Godot 4 it should pin typed GDScript and Godot 4 class names, keep the agent to the current task, and ban scene-tree restructuring, raw keycodes and <code>get_parent()</code> chains. The minimal version is below; the full template is further down.</p>
+<p class="cta"><a class="btn" href="/packs/?src=godot-cta">Browse the AgentKit packs</a></p>
+<p class="fine">One-file $9, stack packs $19–$29. Instant download, 14-day refund.</p>
+
 <div class="snip"><div class="bar"><span>AGENTS.md (Godot 4, minimal)</span><button type="button" onclick="navigator.clipboard.writeText(this.closest('.snip').querySelector('pre').innerText);this.textContent='copied'">copy</button></div><pre># AGENTS.md (Godot 4)
 Engine: Godot 4.x, typed GDScript. Use Godot 4 class names only (CharacterBody2D, not KinematicBody2D).
 - Implement only the current task. Suggest cuts, never additions.

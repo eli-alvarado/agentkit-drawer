@@ -1,5 +1,12 @@
 # SEO changelog
 
+## 2026-12-14: Mod agents section, Godot inlink, Codex CLI section
+- /agents-md-game-modding/: added H2 "Mod agents: set up an AI agent for game modding" before "Get the free template" (target query "mod agents", ~pos 25.5). Restates the template's own rules; no new claims. Existing Game Jam kit box untouched.
+- /agents-md-godot/: one contextual sentence linking to /agents-md-game-modding/ before "Free snippet: copy it". Kit box untouched.
+- /codex-agents-md-template/: added H2 "Codex CLI and AGENTS.md" before "How this differs from CLAUDE.md and Cursor rules" (target query "codex cli agents.md", pos 25.5). Facts checked 2026-12-14 against OpenAI's official "Custom instructions with AGENTS.md" docs (linked from github.com/openai/codex docs/agents_md.md): chain built at start (once per run; TUI once per session), global ~/.codex / CODEX_HOME override-then-AGENTS.md, project_doc_fallback_filenames, verify command, restart on stale instructions. CTA box untouched.
+- Titles, meta, canonicals, H1s and URLs unchanged. TechArticle dateModified on all three pages bumped to 2026-12-14; sitemap lastmod regenerated with scripts/sitemap-lastmod.py.
+
+
 ## 2026-12-07: Connect Supabase MCP to Claude Code section
 - /directory/supabase-mcp/: added H2 "Connect Supabase MCP to Claude Code" (hosted `claude mcp add --scope project --transport http` command, `.mcp.json` with `type: http`, `claude /mcp` OAuth, no PAT, recommend `project_ref` + `read_only=true` and a development project). Facts re-verified 2026-12-07 against Supabase MCP docs and Anthropic's Claude Code MCP docs. Title, meta, canonical and URL unchanged. No FAQ on this page. Sitemap lastmod and TechArticle dateModified bumped to 2026-12-07. Generator (`scripts/build-directory.py`) updated so a rebuild keeps the section.
 

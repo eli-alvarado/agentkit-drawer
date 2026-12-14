@@ -82,7 +82,7 @@
 }
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://agentkitdrawer.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://agentkitdrawer.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Codex AGENTS.md template", "item": "https://agentkitdrawer.com/codex-agents-md-template/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "A Codex AGENTS.md template for OpenAI Codex CLI", "description": "OpenAI Codex AGENTS.md copy-paste template: CLI discovery, nested files, AGENTS.override.md, and how Codex differs from CLAUDE.md and Cursor rules.", "url": "https://agentkitdrawer.com/codex-agents-md-template/", "mainEntityOfPage": "https://agentkitdrawer.com/codex-agents-md-template/", "datePublished": "2026-10-16", "dateModified": "2026-11-23", "image": "https://agentkitdrawer.com/og.png", "author": {"@type": "Organization", "name": "AgentKit Drawer", "url": "https://agentkitdrawer.com/"}, "publisher": {"@type": "Organization", "name": "AgentKit Drawer", "url": "https://agentkitdrawer.com/", "logo": {"@type": "ImageObject", "url": "https://agentkitdrawer.com/icon-512.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "A Codex AGENTS.md template for OpenAI Codex CLI", "description": "OpenAI Codex AGENTS.md copy-paste template: CLI discovery, nested files, AGENTS.override.md, and how Codex differs from CLAUDE.md and Cursor rules.", "url": "https://agentkitdrawer.com/codex-agents-md-template/", "mainEntityOfPage": "https://agentkitdrawer.com/codex-agents-md-template/", "datePublished": "2026-10-16", "dateModified": "2026-12-14", "image": "https://agentkitdrawer.com/og.png", "author": {"@type": "Organization", "name": "AgentKit Drawer", "url": "https://agentkitdrawer.com/"}, "publisher": {"@type": "Organization", "name": "AgentKit Drawer", "url": "https://agentkitdrawer.com/", "logo": {"@type": "ImageObject", "url": "https://agentkitdrawer.com/icon-512.png"}}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -163,6 +163,14 @@ The commands above pass, the change is described in plain words, and you did not
 </pre></div>
 <p>Paste a safety section from the free <a href="https://github.com/eli-alvarado/agentkit-drawer/blob/main/free/agent-guardrails.md" target="_blank" rel="noopener noreferrer">agent-guardrails.md</a> (MIT) when the agent will call tools or read untrusted content. For Next.js + Supabase, the free <a href="https://github.com/eli-alvarado/agentkit-drawer/blob/main/free/nextjs-supabase-rls.mdc" target="_blank" rel="noopener noreferrer">nextjs-supabase-rls.mdc</a> is a Cursor-shaped rule; copy the bullets into <code>AGENTS.md</code> (or a nested <code>supabase/AGENTS.md</code>) so Codex sees them too.</p>
 
+<h2>Codex CLI and AGENTS.md</h2>
+<p>If you searched for <strong>Codex CLI AGENTS.md</strong>, this is how the CLI finds and loads the file. Per the official <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener noreferrer">Custom instructions with AGENTS.md</a> docs, Codex reads <code>AGENTS.md</code> files before doing any work and builds the instruction chain when it starts: once per run, and in the TUI usually once per launched session.</p>
+<ul>
+  <li><strong>Global file:</strong> in the Codex home directory (<code>~/.codex</code> by default, or wherever <code>CODEX_HOME</code> points), it reads <code>AGENTS.override.md</code> if it exists, otherwise <code>AGENTS.md</code>, and uses only the first non-empty file.</li>
+  <li><strong>Other filenames:</strong> if your repo uses a different name, list it in <code>project_doc_fallback_filenames</code> in <code>~/.codex/config.toml</code>. Names not on that list are ignored for instruction discovery.</li>
+  <li><strong>Check what loaded:</strong> run <code>codex --ask-for-approval never "Summarize the current instructions."</code> from the repo root. Codex should echo the guidance from your global and project files in precedence order.</li>
+  <li><strong>Stale instructions:</strong> restart Codex in the target directory. It rebuilds the chain on every run, so there is no cache to clear.</li>
+</ul>
 <h2>How this differs from CLAUDE.md and Cursor rules</h2>
 <div class="table-wrap"><table>
   <thead>

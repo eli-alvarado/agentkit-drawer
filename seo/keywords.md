@@ -64,3 +64,12 @@ No Search Console query data for these pages in this update (2026-11-09 snapshot
 | windsurf rules | /windsurf-rules/ | title 67→61 "Windsurf rules (2026): .windsurf/rules for Next.js + Supabase" |
 | agents.md template for game modding | /agents-md-game-modding/ | description 167→156 |
 | answer-first "Short answer" (AI search) | /, /packs/, /agents-md-godot/, /supabase-nextjs-agent-kit/, /cursor-rules-nextjs-supabase/, /claude-code-hooks-examples/, /codex-agents-md-template/, /supabase-rls-ai-agents/ | live (#59, #61, #63, #64, #65) |
+
+## 2026-12-14
+Google Search Console (weekly audit 2026-12-14).
+
+| Keyword | Page | Status |
+|---|---|---|
+| mod agents | /agents-md-game-modding/ | GSC: ~pos 25.5; page got its first 2 clicks. Added H2 "Mod agents: set up an AI agent for game modding" 2026-12-14; contextual inlink from /agents-md-godot/ |
+| codex cli agents.md | /codex-agents-md-template/ | GSC: pos 25.5. Added H2 "Codex CLI and AGENTS.md" 2026-12-14 |
+

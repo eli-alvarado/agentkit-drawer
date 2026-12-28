@@ -33,7 +33,7 @@
     { re: /\bruff\b/gi, name: "ruff" },
     { re: /\bcargo\b/gi, name: "cargo" },
     { re: /\bgo test\b/gi, name: "go test" },
-    { re: /\bmake\s+(?!sure\b|a\b|the\b|it\b|this\b)[A-Za-z0-9_.\/-]+/gi, name: "make" }
+    { re: /\bmake\s+(?:-[A-Za-z0-9_.\/-]+\s+)*(?:build|test|tests|lint|check|ci|all|install|clean|fmt|format|typecheck|dev|run|verify|coverage|e2e)\b/gi, name: "make" }
   ];
 
   var VERIFY_PHRASES = [

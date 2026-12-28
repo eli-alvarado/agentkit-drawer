@@ -57,4 +57,17 @@ if (!blank.empty) fail("whitespace should be treated as empty");
 var stats = G.countStats("abcd");
 if (stats.tokens !== 1) fail("token estimate Math.ceil(chars/4) failed: " + stats.tokens);
 
+// Prose like "do not make mistakes" must not count as a `make` command.
+for (const prose of ["Do not make mistakes.", "You did not make mistakes", "- Make progress every day"]) {
+  const cmds = G.grade(prose).categories.find(function (c) { return c.id === "fluff"; }).findings.filter(function (f) { return f.note === "command"; });
+  if (cmds.length) fail("prose counted as command: " + prose + " -> " + cmds.map(function (f) { return f.quote; }).join(", "));
+}
+for (const cmd of ["Run `make test` before pushing.", "make build", "make -j4 lint"]) {
+  const cmds = G.grade(cmd).categories.find(function (c) { return c.id === "fluff"; }).findings.filter(function (f) { return f.note === "command"; });
+  if (!cmds.length) fail("real make command missed: " + cmd);
+}
+if (G.grade(G.samples.messy).categories.find(function (c) { return c.id === "fluff"; }).findings.some(function (f) { return f.note === "command"; })) {
+  fail("messy sample should list no runnable commands");
+}
+
 console.log("all grader checks passed");

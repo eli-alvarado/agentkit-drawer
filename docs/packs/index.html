@@ -364,6 +364,35 @@ h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;font-stretch:80%;text-tran
 @media (max-width:440px){.top nav{width:100%}}
 .tldr{font-size:1.05em;margin:0 0 4px}
 </style>
+<style>
+/* prelaunch: proof compare, who-for, zip lists — keep left-col items out of the sample pane */
+.pane{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pane .buy{align-self:start}
+.pane .todo{margin-top:0}
+.drawer-body .file{grid-row:1;grid-column:2}
+.proof{padding-top:0;padding-bottom:28px}
+.proof .tldr{margin:0 0 12px;max-width:none}
+.compare.drawer-body{grid-template-columns:1fr 1fr;padding:0;gap:12px}
+.compare .file{grid-row:auto;grid-column:auto;min-width:0}
+.compare .file figcaption{overflow-wrap:anywhere}
+.who{margin:0;font-size:14px;line-height:1.45;min-width:0;overflow-wrap:break-word}
+.cross{margin:0;font-size:13px;color:var(--mut);line-height:1.4;min-width:0;overflow-wrap:break-word}
+.contents,.drawer,.drawer-body,.pane,.zip{min-width:0}
+.contents li{min-width:0;overflow-wrap:anywhere}
+code{overflow-wrap:anywhere}
+.zip{margin:0;border:2px solid var(--line);min-width:0}
+.zip>summary{cursor:pointer;font:600 13px var(--mono);padding:10px 12px;list-style:none;overflow-wrap:anywhere;display:block}
+.zip>summary::-webkit-details-marker{display:none}
+.drawer[open] .zip>summary{border-bottom:0}
+.zip[open]>summary{border-bottom:1px dashed var(--line)}
+.zip .contents{padding:8px 12px 12px;gap:6px;font-size:12px}
+.cabinet .kitnote{margin:0;min-width:0;overflow-wrap:break-word}
+.pcell.all .inc{font-size:13px;line-height:1.4;overflow-wrap:break-word}
+@media (max-width:820px){
+  .compare.drawer-body{grid-template-columns:1fr}
+  .drawer-body .file{grid-row:auto;grid-column:auto}
+}
+</style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Product", "name": "One-File Agent Rules", "sku": "DRW-00", "description": "One universal AGENTS.md for Cursor, Claude Code, Codex, Windsurf and Copilot: plan gate, verify-before-done, 8 built-in commands, self-review gate and stack modules for Next.js + Supabase, FastAPI, Node, React and Godot.", "brand": {"@type": "Brand", "name": "AgentKit Drawer"}, "url": "https://agentkitdrawer.com/#one-file", "image": "https://agentkitdrawer.com/og.png", "offers": {"@type": "Offer", "price": "9.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/fZu7sKdJ20oP7md93o7kc06?client_reference_id=drw-00_home&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=home&utm_content=home", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "US", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "returnFees": "https://schema.org/FreeReturn", "refundType": "https://schema.org/FullRefund", "merchantReturnLink": "https://agentkitdrawer.com/refund/"}, "seller": {"@type": "Organization", "name": "AgentKit Drawer"}}}, {"@context": "https://schema.org", "@type": "Product", "name": "Vibe Starter Rules Pack", "sku": "DRW-01", "description": "Rules for AI coding agents (Cursor, Claude Code, Codex) on Next.js App Router + Supabase + Stripe: AGENTS.md, CLAUDE.md, 8 scoped .cursor/rules (auth, RLS, Stripe webhooks, env/secrets, tests, UI), 12 slash-command prompts, 2 launch checklists.", "brand": {"@type": "Brand", "name": "AgentKit Drawer"}, "url": "https://agentkitdrawer.com/packs/#drw-01", "image": "https://agentkitdrawer.com/og.png", "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/cNi4gy7kEfjJgWN7Zk7kc00?client_reference_id=drw-01_home&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=home&utm_content=home", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "US", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "returnFees": "https://schema.org/FreeReturn", "refundType": "https://schema.org/FullRefund", "merchantReturnLink": "https://agentkitdrawer.com/refund/"}, "seller": {"@type": "Organization", "name": "AgentKit Drawer"}}}, {"@context": "https://schema.org", "@type": "Product", "name": "Game Jam Agent Kit", "sku": "DRW-02", "description": "AGENTS.md and rules for Godot 4 (GDScript) and Phaser game jams: scope control, InputMap-only input, @export feel numbers, jam timeline, prompts for prototyping and polish.", "brand": {"@type": "Brand", "name": "AgentKit Drawer"}, "url": "https://agentkitdrawer.com/packs/#drw-02", "image": "https://agentkitdrawer.com/og.png", "offers": {"@type": "Offer", "price": "24.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/aFa5kCgVe0oPgWNfrM7kc01?client_reference_id=drw-02_home&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=home&utm_content=home", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "US", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "returnFees": "https://schema.org/FreeReturn", "refundType": "https://schema.org/FullRefund", "merchantReturnLink": "https://agentkitdrawer.com/refund/"}, "seller": {"@type": "Organization", "name": "AgentKit Drawer"}}}, {"@context": "https://schema.org", "@type": "Product", "name": "Agent Builder Prompt Pack", "sku": "DRW-03", "description": "10 production system-prompt templates for AI agents (PR reviewer, support triage, researcher, SQL analyst, docs Q&A and more), guardrail snippets, and 100 eval cases with a runner for any OpenAI-compatible API.", "brand": {"@type": "Brand", "name": "AgentKit Drawer"}, "url": "https://agentkitdrawer.com/packs/#drw-03", "image": "https://agentkitdrawer.com/og.png", "offers": {"@type": "Offer", "price": "29.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/6oU3cueN68VleOFdjE7kc02?client_reference_id=drw-03_home&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=home&utm_content=home", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "US", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "returnFees": "https://schema.org/FreeReturn", "refundType": "https://schema.org/FullRefund", "merchantReturnLink": "https://agentkitdrawer.com/refund/"}, "seller": {"@type": "Organization", "name": "AgentKit Drawer"}}}, {"@context": "https://schema.org", "@type": "Product", "name": "The Whole Cabinet", "sku": "BUNDLE", "description": "DRW-01 to DRW-03 (all 3 original packs) plus 12 months of updates. Saves $23.", "brand": {"@type": "Brand", "name": "AgentKit Drawer"}, "url": "https://agentkitdrawer.com/packs/#bundle", "image": "https://agentkitdrawer.com/og.png", "offers": {"@type": "Offer", "price": "49.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/9B628q6gAgnNfSJdjE7kc03?client_reference_id=bundle_home&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=home&utm_content=home", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "US", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "returnFees": "https://schema.org/FreeReturn", "refundType": "https://schema.org/FullRefund", "merchantReturnLink": "https://agentkitdrawer.com/refund/"}, "seller": {"@type": "Organization", "name": "AgentKit Drawer"}}}, {"@context": "https://schema.org", "@type": "Product", "name": "Claude Code Kit", "sku": "DRW-04", "description": "Claude Code setup: CLAUDE.md, 6 subagents (planner, code-reviewer, test-writer, debugger, security-auditor, docs-writer), 10 slash commands, settings.json permissions and 4 safety hooks.", "brand": {"@type": "Brand", "name": "AgentKit Drawer"}, "url": "https://agentkitdrawer.com/packs/#drw-04", "image": "https://agentkitdrawer.com/og.png", "offers": {"@type": "Offer", "price": "24.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/5kQ3cuawQ6Ndayp0wS7kc04?client_reference_id=drw-04_home&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=home&utm_content=home", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "US", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "returnFees": "https://schema.org/FreeReturn", "refundType": "https://schema.org/FullRefund", "merchantReturnLink": "https://agentkitdrawer.com/refund/"}, "seller": {"@type": "Organization", "name": "AgentKit Drawer"}}}, {"@context": "https://schema.org", "@type": "Product", "name": "Python/FastAPI Backend Kit", "sku": "DRW-05", "description": "AGENTS.md, CLAUDE.md, 8 scoped Cursor rules and 10 prompts for FastAPI + SQLAlchemy 2 + Pydantic v2 + Alembic + pytest: security, migrations and testing rules.", "brand": {"@type": "Brand", "name": "AgentKit Drawer"}, "url": "https://agentkitdrawer.com/packs/#drw-05", "image": "https://agentkitdrawer.com/og.png", "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/28EdR88oI0oPeOF6Vg7kc05?client_reference_id=drw-05_home&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=home&utm_content=home", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "US", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "returnFees": "https://schema.org/FreeReturn", "refundType": "https://schema.org/FullRefund", "merchantReturnLink": "https://agentkitdrawer.com/refund/"}, "seller": {"@type": "Organization", "name": "AgentKit Drawer"}}}, {"@context": "https://schema.org", "@type": "Product", "name": "Supabase + Next.js Agent Kit", "sku": "DRW-06", "description": "AGENTS.md, CLAUDE.md, 8 scoped Cursor rules, 10 prompts and a Claude Code RLS migration hook for Next.js App Router + Supabase: @supabase/ssr auth, RLS in every migration, typed queries, server-only secret key, Edge Functions and Stripe webhooks.", "brand": {"@type": "Brand", "name": "AgentKit Drawer"}, "url": "https://agentkitdrawer.com/supabase-nextjs-agent-kit/", "image": "https://agentkitdrawer.com/og.png", "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/bJeaEWcEYb3tcGx93o7kc07?client_reference_id=drw-06_home&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=home&utm_content=home", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "US", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "returnFees": "https://schema.org/FreeReturn", "refundType": "https://schema.org/FullRefund", "merchantReturnLink": "https://agentkitdrawer.com/refund/"}, "seller": {"@type": "Organization", "name": "AgentKit Drawer"}}}]</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#15130f"><meta name="twitter:title" content="AgentKit Drawer: rules your AI coding agent actually follows"><meta name="twitter:description" content="Drop-in AGENTS.md, Cursor rules and prompts for Next.js + Supabase, FastAPI, Claude Code, Godot jams and agent builders. From $9."></head>
 <body>
@@ -391,32 +420,60 @@ h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;font-stretch:80%;text-tran
   <details id="drw-01" class="drawer" open>
     <summary><span class="label mono">DRW-01</span><span class="dname">Vibe Starter Rules Pack</span><span class="stack mono">Next.js · Supabase · Stripe</span><span class="price">$19</span><span class="handle" aria-hidden="true"></span></summary>
     <div class="drawer-body">
+      <div class="pane">
+      <p class="who"><strong>Who this is for:</strong> Builders shipping a general Next.js 15 + Supabase + Stripe app who also want UI (shadcn/Tailwind), env/secrets, and Vitest/Playwright testing rules.</p>
+      <p class="cross">Need Next.js 16 (<code>proxy.ts</code>), deeper RLS, or a Claude Code migration-reviewer hook? That's <a href="#drw-06">DRW-06</a> (10 prompts, no UI/testing rules).</p>
       <ul class="contents mono">
         <li><b>AGENTS.md</b> + <b>CLAUDE.md</b></li><li>8 scoped .cursor/rules: auth, RLS, Stripe webhooks, env, tests, UI</li><li>12 prompts: /plan /feature /fix /review /ship /rls-audit…</li><li>Definition-of-done + pre-launch checklists</li>
       </ul>
-      <figure class="file"><figcaption class="mono">.cursor/rules/40-stripe.mdc</figcaption>
-<pre class="mono"><span class="c">---</span>
-<span class="k">description:</span> Stripe checkout and webhooks
-<span class="k">globs:</span> app/api/stripe/**,lib/stripe.ts
-<span class="c">---</span>
-- Checkout Sessions created server-side; pass
+      
+      <details class="zip">
+        <summary>What's in the zip · 26 files</summary>
+        <ul class="contents mono">
+          <li><code>.cursor/rules/</code>: 00-core.mdc, 10-structure.mdc, 20-supabase-auth.mdc, 30-database-rls.mdc, 40-stripe.mdc, 50-env-secrets.mdc, 60-testing.mdc, 70-ui.mdc</li>
+          <li><code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>README.md</code>, <code>CHANGELOG.md</code></li>
+          <li><code>checklists/definition-of-done.md</code>, <code>checklists/pre-launch.md</code></li>
+          <li><code>prompts/</code> (12): explain.md, feature.md, fix.md, handoff.md, migration.md, plan.md, refactor.md, review.md, rls-audit.md, ship.md, stripe-flow.md, test.md</li>
+        </ul>
+      </details>
+      <a class="btn buy" href="https://buy.stripe.com/cNi4gy7kEfjJgWN7Zk7kc00?client_reference_id=drw-01_packs&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=packs&utm_content=packs" target="_blank" rel="noopener noreferrer">Buy DRW-01: $19</a><span class="todo mono">Secure checkout by Stripe · instant download · 14-day refund</span>
+      </div>
+      <figure class="file"><figcaption class="mono">DRW-01: 40-stripe.mdc + AGENTS.md excerpt</figcaption>
+<pre class="mono">- Checkout Sessions created server-side; pass
   client_reference_id = user id.
 - Webhook: read raw body with await req.text(),
   verify with constructEvent; 400 on failure.
 - Handle idempotently (store event.id).
 - <span class="hlt">Grant access only from verified webhooks,
   never from the success redirect.</span></pre></figure>
-      
-      <a class="btn buy" href="https://buy.stripe.com/cNi4gy7kEfjJgWN7Zk7kc00?client_reference_id=drw-01_packs&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=packs&utm_content=packs" target="_blank" rel="noopener noreferrer">Buy DRW-01: $19</a><span class="todo mono">Secure checkout by Stripe · instant download · 14-day refund</span>
     </div>
   </details>
+
+  <aside class="kitnote" aria-label="DRW-01 vs DRW-06">
+    <p><strong>DRW-01 vs DRW-06</strong> (both $19 Next.js + Supabase). Pick <strong>DRW-01 (Vibe Starter, $19)</strong> for a general Next.js 15 + Supabase + Stripe app that also needs UI (shadcn/Tailwind), env/secrets, and Vitest/Playwright testing rules (12 prompts, no Claude Code hooks). Pick <strong>DRW-06 (Supabase + Next.js, $19)</strong> for Supabase-heavy or Next.js 16 (<code>proxy.ts</code> / 15 <code>middleware.ts</code>) apps: deeper RLS + revoked default grants + <code>security_invoker</code> views, <code>getClaims()</code>, <code>sb_publishable_</code>/<code>sb_secret_</code> keys, Edge Functions, pgTAP, and the Claude Code migration-reviewer subagent + hook (10 prompts, no UI/testing rules).</p>
+  </aside>
 
   <details id="drw-02" class="drawer">
     <summary><span class="label mono">DRW-02</span><span class="dname">Game Jam Agent Kit</span><span class="stack mono">Godot 4 · Phaser · Three.js</span><span class="price">$24</span><span class="handle" aria-hidden="true"></span></summary>
     <div class="drawer-body">
+      <div class="pane">
+      <p class="who"><strong>Who this is for:</strong> Indie and game-jam devs building in Godot 4 (typed GDScript), Phaser, or Three.js who want tight loop, feel, and perf rules.</p>
       <ul class="contents mono">
         <li>Rule sets for typed GDScript and web TS</li><li>10 prompts along the 48h timeline: GDD → tasks → core loop → juice → ship</li><li>One-page GDD, jam timeline, playtest log</li>
       </ul>
+      
+      <details class="zip">
+        <summary>What's in the zip · 22 files</summary>
+        <ul class="contents mono">
+          <li><code>README.md</code>, <code>CHANGELOG.md</code></li>
+          <li><code>godot/AGENTS.md</code>, <code>godot/CLAUDE.md</code>, <code>godot/.cursor/rules/gdscript.mdc</code>, <code>juice.mdc</code>, <code>player.mdc</code></li>
+          <li><code>web/AGENTS.md</code>, <code>web/.cursor/rules/perf.mdc</code></li>
+          <li><code>prompts/</code> (10): 01-gdd-to-tasks, 02-core-loop, 03-mechanic, 04-feel-tuning, 05-juice-pass, 06-level, 07-bug-triage, 08-audio, 09-menus, 10-ship</li>
+          <li><code>templates/GDD.md</code>, <code>jam-timeline.md</code>, <code>playtest-log.md</code></li>
+        </ul>
+      </details>
+      <a class="btn buy" href="https://buy.stripe.com/aFa5kCgVe0oPgWNfrM7kc01?client_reference_id=drw-02_packs&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=packs&utm_content=packs" target="_blank" rel="noopener noreferrer">Buy DRW-02: $24</a><span class="todo mono">Secure checkout by Stripe · instant download · 14-day refund</span>
+      </div>
       <figure class="file"><figcaption class="mono">godot/AGENTS.md</figcaption>
 <pre class="mono"><span class="k">## Working rules</span>
 1. <span class="hlt">Scope is king.</span> Implement only the current
@@ -428,17 +485,28 @@ h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;font-stretch:80%;text-tran
 - Signals up, calls down. No get_parent().get_parent().
 - Input via InputMap actions, never raw keycodes.
 - Feel numbers are @export. List old → new.</pre></figure>
-      
-      <a class="btn buy" href="https://buy.stripe.com/aFa5kCgVe0oPgWNfrM7kc01?client_reference_id=drw-02_packs&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=packs&utm_content=packs" target="_blank" rel="noopener noreferrer">Buy DRW-02: $24</a><span class="todo mono">Secure checkout by Stripe · instant download · 14-day refund</span>
     </div>
   </details>
 
   <details id="drw-03" class="drawer">
     <summary><span class="label mono">DRW-03</span><span class="dname">Agent Builder Prompt Pack</span><span class="stack mono">System prompts · tools · evals</span><span class="price">$29</span><span class="handle" aria-hidden="true"></span></summary>
     <div class="drawer-body">
+      <div class="pane">
+      <p class="who"><strong>Who this is for:</strong> Developers building LLM agents who want 10 starter agent specs, JSON tool schemas, guardrail snippets, and a 100-case eval runner.</p>
       <ul class="contents mono">
         <li>10 agents: researcher, PR reviewer, support triage, inbox, scraper, SQL analyst…</li><li>JSON tool schemas (function calling / MCP)</li><li>Guardrail + prompt-injection snippets</li><li>100 eval cases + a runner for any OpenAI-compatible API</li>
       </ul>
+      
+      <details class="zip">
+        <summary>What's in the zip · 26 files</summary>
+        <ul class="contents mono">
+          <li><code>README.md</code>, <code>CHANGELOG.md</code>, <code>TEMPLATE.md</code>, <code>snippets/guardrails.md</code></li>
+          <li><code>agents/</code> (10): docs-qa, inbox-assistant, meeting-notes, pr-reviewer, release-notes, researcher, sql-analyst, support-triage, web-scraper, x-reply-drafter</li>
+          <li><code>evals/README.md</code>, <code>evals/run_evals.py</code>, <code>evals/cases/</code> (10 <code>.jsonl</code>, one per agent)</li>
+        </ul>
+      </details>
+      <a class="btn buy" href="https://buy.stripe.com/6oU3cueN68VleOFdjE7kc02?client_reference_id=drw-03_packs&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=packs&utm_content=packs" target="_blank" rel="noopener noreferrer">Buy DRW-03: $29</a><span class="todo mono">Secure checkout by Stripe · instant download · 14-day refund</span>
+      </div>
       <figure class="file"><figcaption class="mono">evals/cases/pr-reviewer.jsonl</figcaption>
 <pre class="mono">{<span class="k">"id"</span>: "pr-reviewer-01",
  <span class="k">"input"</span>: "Diff:\n+ const q = `SELECT * FROM
@@ -448,17 +516,30 @@ h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;font-stretch:80%;text-tran
    <span class="k">"json_schema_valid"</span>: true }}
 
 <span class="c">$ python run_evals.py --agent pr-reviewer</span></pre></figure>
-      
-      <a class="btn buy" href="https://buy.stripe.com/6oU3cueN68VleOFdjE7kc02?client_reference_id=drw-03_packs&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=packs&utm_content=packs" target="_blank" rel="noopener noreferrer">Buy DRW-03: $29</a><span class="todo mono">Secure checkout by Stripe · instant download · 14-day refund</span>
     </div>
   </details>
 
   <details id="drw-04" class="drawer">
     <summary><span class="label mono">DRW-04</span><span class="dname">Claude Code Kit</span><span class="stack mono">CLAUDE.md · subagents · hooks</span><span class="price">$24</span><span class="handle" aria-hidden="true"></span></summary>
     <div class="drawer-body">
+      <div class="pane">
+      <p class="who"><strong>Who this is for:</strong> Claude Code users who want a ready-made <code>CLAUDE.md</code>, 6 subagents, 10 slash commands, and 5 safety/test hooks out of the box.</p>
       <ul class="contents mono">
-        <li><b>CLAUDE.md</b> with workflow, hard rules + subagent routing</li><li>6 subagents: planner, code-reviewer, test-writer, debugger, security-auditor, docs-writer</li><li>10 slash commands: /plan /feature /fix /review /security /commit /pr…</li><li>settings.json permissions + 4 hooks: block rm -rf / force-push, protect .env, auto-format, tests before stop</li>
+        <li><b>CLAUDE.md</b> with workflow, hard rules + subagent routing</li><li>6 subagents: planner, code-reviewer, test-writer, debugger, security-auditor, docs-writer</li><li>10 slash commands: /plan /feature /fix /review /security /commit /pr…</li><li>settings.json permissions + 5 hooks: block rm -rf / force-push, protect .env, protect lockfiles, auto-format, tests before stop</li>
       </ul>
+      
+      <details class="zip">
+        <summary>What's in the zip · 27 files</summary>
+        <ul class="contents mono">
+          <li><code>CLAUDE.md</code>, <code>README.md</code>, <code>CHANGELOG.md</code>, <code>.claude/settings.json</code></li>
+          <li><code>.claude/agents/</code> (6): code-reviewer.md, debugger.md, docs-writer.md, planner.md, security-auditor.md, test-writer.md</li>
+          <li><code>.claude/commands/</code> (10): commit, feature, fix, handoff, plan, pr, refactor, review, security, test</li>
+          <li><code>.claude/hooks/</code> (5): block-dangerous-bash.sh, format-after-edit.sh, protect-files.sh, protect-lockfiles.sh, tests-before-stop.sh</li>
+          <li><code>checklists/definition-of-done.md</code>, <code>checklists/hooks-troubleshooting.md</code></li>
+        </ul>
+      </details>
+      <a class="btn buy" href="https://buy.stripe.com/5kQ3cuawQ6Ndayp0wS7kc04?client_reference_id=drw-04_packs&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=packs&utm_content=packs" target="_blank" rel="noopener noreferrer">Buy DRW-04: $24</a><span class="todo mono">Secure checkout by Stripe · instant download · 14-day refund</span>
+      </div>
       <figure class="file"><figcaption class="mono">.claude/agents/code-reviewer.md</figcaption>
 <pre class="mono"><span class="c">---</span>
 <span class="k">name:</span> code-reviewer
@@ -470,16 +551,29 @@ Start with git diff. Do not edit files.
 Report MUST / SHOULD / NIT with path:line.
 <span class="hlt">If the diff is clean, say "No MUST items"
 and stop.</span></pre></figure>
-      <a class="btn buy" href="https://buy.stripe.com/5kQ3cuawQ6Ndayp0wS7kc04?client_reference_id=drw-04_packs&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=packs&utm_content=packs" target="_blank" rel="noopener noreferrer">Buy DRW-04: $24</a><span class="todo mono">Secure checkout by Stripe · instant download · 14-day refund</span>
     </div>
   </details>
 
   <details id="drw-05" class="drawer">
     <summary><span class="label mono">DRW-05</span><span class="dname">Python/FastAPI Backend Kit</span><span class="stack mono">FastAPI · SQLAlchemy 2 · Pydantic v2 · pytest</span><span class="price">$19</span><span class="handle" aria-hidden="true"></span></summary>
     <div class="drawer-body">
+      <div class="pane">
+      <p class="who"><strong>Who this is for:</strong> Python backend devs shipping FastAPI + SQLAlchemy 2 + Pydantic v2 + Alembic APIs who want strict schema, migration, security, and pytest rules.</p>
       <ul class="contents mono">
         <li><b>AGENTS.md</b> + <b>CLAUDE.md</b></li><li>8 scoped .cursor/rules: structure, routes, Pydantic, SQLAlchemy, Alembic, security, tests</li><li>10 prompts: /plan /endpoint /model /migration /security-audit /ship…</li><li>Definition-of-done + pre-deploy checklists</li>
       </ul>
+      
+      <details class="zip">
+        <summary>What's in the zip · 24 files</summary>
+        <ul class="contents mono">
+          <li><code>.cursor/rules/</code> (8 <code>.mdc</code>): 00-core, 10-structure, 20-api-routes, 30-pydantic-schemas, 40-sqlalchemy-models, 50-alembic-migrations, 60-security, 70-testing</li>
+          <li><code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>README.md</code>, <code>CHANGELOG.md</code></li>
+          <li><code>checklists/definition-of-done.md</code>, <code>checklists/pre-deploy.md</code></li>
+          <li><code>prompts/</code> (10): endpoint, fix, migration, model, perf, plan, review, security-audit, ship, test</li>
+        </ul>
+      </details>
+      <a class="btn buy" href="https://buy.stripe.com/28EdR88oI0oPeOF6Vg7kc05?client_reference_id=drw-05_packs&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=packs&utm_content=packs" target="_blank" rel="noopener noreferrer">Buy DRW-05: $19</a><span class="todo mono">Secure checkout by Stripe · instant download · 14-day refund</span>
+      </div>
       <figure class="file"><figcaption class="mono">.cursor/rules/20-api-routes.mdc</figcaption>
 <pre class="mono"><span class="c">---</span>
 <span class="k">description:</span> FastAPI routes and dependencies
@@ -490,15 +584,30 @@ and stop.</span></pre></figure>
 - <span class="hlt">Ownership is filtered in the query.
   Other users' objects → 404.</span>
 - Lists paginated (limit ≤ 100), stable order.</pre></figure>
-      <a class="btn buy" href="https://buy.stripe.com/28EdR88oI0oPeOF6Vg7kc05?client_reference_id=drw-05_packs&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=packs&utm_content=packs" target="_blank" rel="noopener noreferrer">Buy DRW-05: $19</a><span class="todo mono">Secure checkout by Stripe · instant download · 14-day refund</span>
     </div>
   </details>
   <details id="drw-06" class="drawer">
     <summary><span class="label mono">DRW-06</span><span class="dname">Supabase + Next.js Agent Kit</span><span class="stack mono">Next.js App Router · @supabase/ssr · RLS · Edge Functions</span><span class="price">$19</span><span class="handle" aria-hidden="true"></span></summary>
     <div class="drawer-body">
+      <div class="pane">
+      <p class="who"><strong>Who this is for:</strong> Devs on Supabase-heavy or Next.js 16 apps (<code>proxy.ts</code>, <code>getClaims()</code>, strict RLS/grants, Edge Functions) — especially Claude Code users who want the migration-reviewer hook.</p>
+      <p class="cross">Need UI (shadcn/Tailwind), env/secrets, and Vitest/Playwright testing rules? That's <a href="#drw-01">DRW-01 Vibe Starter</a> (12 prompts, no Claude Code hooks).</p>
       <ul class="contents mono">
         <li><b>AGENTS.md</b> + <b>CLAUDE.md</b></li><li>8 scoped .cursor/rules: SSR auth, RLS migrations, typed queries, secret key, Edge Functions, Stripe webhooks</li><li>Claude Code migration-reviewer subagent + a hook that blocks a new table without RLS</li><li>10 prompts: /plan /migration /rls-audit /auth /stripe-webhook /ship…</li><li>Definition-of-done + pre-launch checklists</li>
       </ul>
+      
+      <details class="zip">
+        <summary>What's in the zip · 27 files</summary>
+        <ul class="contents mono">
+          <li><code>.claude/agents/migration-reviewer.md</code>, <code>.claude/hooks/review-migration.sh</code>, <code>.claude/settings.json</code></li>
+          <li><code>.cursor/rules/</code> (8 <code>.mdc</code>): 00-core, 10-structure, 20-supabase-auth, 30-rls-migrations, 40-typed-queries, 50-service-role, 60-edge-functions, 70-stripe-webhooks</li>
+          <li><code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>README.md</code>, <code>CHANGELOG.md</code></li>
+          <li><code>checklists/definition-of-done.md</code>, <code>checklists/pre-launch.md</code></li>
+          <li><code>prompts/</code> (10): auth, edge-function, feature, fix, migration, plan, review, rls-audit, ship, stripe-webhook</li>
+        </ul>
+      </details>
+      <a class="btn buy" href="https://buy.stripe.com/bJeaEWcEYb3tcGx93o7kc07?client_reference_id=drw-06_packs&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=packs&utm_content=packs" target="_blank" rel="noopener noreferrer">Buy DRW-06: $19</a><span class="todo mono">Secure checkout by Stripe · instant download · 14-day refund</span> <span class="mono"><a href="/supabase-nextjs-agent-kit/">What's inside →</a>&emsp; <a href="/cursor-rules-nextjs-supabase/">Free&nbsp;sample&nbsp;rule&nbsp;→</a></span>
+      </div>
       <figure class="file"><figcaption class="mono">.cursor/rules/30-rls-migrations.mdc</figcaption>
 <pre class="mono"><span class="c">---</span>
 <span class="k">description:</span> Migrations, RLS, grants and policies
@@ -508,7 +617,6 @@ and stop.</span></pre></figure>
   migration: enable RLS, revoke defaults,
   one policy per command.</span>
 - Policies use (select auth.uid()).</pre></figure>
-      <a class="btn buy" href="https://buy.stripe.com/bJeaEWcEYb3tcGx93o7kc07?client_reference_id=drw-06_packs&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=packs&utm_content=packs" target="_blank" rel="noopener noreferrer">Buy DRW-06: $19</a><span class="todo mono">Secure checkout by Stripe · instant download · 14-day refund</span> <span class="mono"><a href="/supabase-nextjs-agent-kit/">What's inside →</a>&emsp; <a href="/cursor-rules-nextjs-supabase/">Free&nbsp;sample&nbsp;rule&nbsp;→</a></span>
     </div>
   </details>
   </div>
@@ -524,7 +632,7 @@ and stop.</span></pre></figure>
     <div class="pcell"><span class="mono">DRW-04</span><b>$24</b><span>Claude Code Kit</span></div>
     <div class="pcell"><span class="mono">DRW-05</span><b>$19</b><span>FastAPI Backend Kit</span></div>
     <div class="pcell"><span class="mono">DRW-06</span><b>$19</b><span>Supabase + Next.js Kit</span></div>
-    <div class="pcell all" id="bundle"><span class="mono">THE WHOLE CABINET</span><b>$49</b><span>DRW-01 + 02 + 03 ($72 separately) + 12 months of updates. Save $23.</span>
+    <div class="pcell all" id="bundle"><span class="mono">THE WHOLE CABINET</span><b>$49</b><span class="inc">Includes DRW&#8209;01 (Vibe Starter), DRW&#8209;02 (Game Jam), and DRW&#8209;03 (Agent Builder) — 3 packs, 75 files + 12 months of updates. Does not include DRW&#8209;00, 04, 05, or 06.</span>
       <a class="btn" href="https://buy.stripe.com/9B628q6gAgnNfSJdjE7kc03?client_reference_id=bundle_packs&utm_source=agentkitdrawer&utm_medium=site&utm_campaign=packs&utm_content=packs" target="_blank" rel="noopener noreferrer">Buy the cabinet</a><span class="todo mono">Secure checkout by Stripe · instant download · 14-day refund</span></div>
   </div>
   <p class="fine mono">The Whole Cabinet ($49) bundles DRW-01 Vibe Starter, DRW-02 Game Jam and DRW-03 Agent Builder; it does not include DRW-00, 04, 05 or 06. One-time payment. Use in unlimited personal + commercial projects. 14-day refund.</p>
